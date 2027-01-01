@@ -46,7 +46,7 @@ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${G} 400 ${V}" width="
 const IZGLEDI={sat:["Sat dana","Svetao, dan kao krug"],setnja:["Šetnja","Taman, pas i fenjeri"]};
 const izgledSad=()=>{let v;try{v=JSON.parse(localStorage.getItem("vd_izgled"))}catch{}return IZGLEDI[v]?v:"sat"};
 function bojeIzgleda(){const k=izgledSad(),r=document.documentElement;r.dataset.izgled=k;const n=new Date(),v=k==="setnja"?DOBA[doba(n.getHours()+n.getMinutes()/60)][0]:"";v?r.style.setProperty("--gore",v):r.style.removeProperty("--gore");document.querySelector("meta[name=theme-color]").content=v||"#2a6db0"}
-function staviIzgled(k){localStorage.setItem("vd_izgled",JSON.stringify(k));bojeIzgleda()}
+function staviIzgled(k){try{localStorage.setItem("vd_izgled",JSON.stringify(k))}catch{}bojeIzgleda()}
 bojeIzgleda();
 /* Dan kao sat od 24 časa: ponoć je dole, podne gore. Bez vremena je to znak na ulazu. */
 function sat24(sada,G){const T=(m,r)=>{const a=m/1440*2*Math.PI+Math.PI;return[108+r*Math.sin(a),108-r*Math.cos(a)].map(x=>+x.toFixed(1))},V=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><path d="M${x-r*.42} ${y+r*.05}l${r*.3} ${r*.3} ${r*.54}-${r*.62}" fill="none" stroke="#14775a" stroke-width="${r*.25}" stroke-linecap="round" stroke-linejoin="round"/>`;
