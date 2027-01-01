@@ -79,3 +79,8 @@ button.tih{border:0;background:none;color:var(--acc);min-height:44px;padding:4px
 .treperi{animation:tr 3.5s ease-in-out infinite}@keyframes tr{50%{opacity:.2}}.glava{transform-origin:270px 170px;animation:gl 7s ease-in-out infinite}@keyframes gl{0%,60%,100%{transform:none}70%,85%{transform:rotate(-7deg)}}.veseo{animation:ve .5s ease-in-out 4}@keyframes ve{50%{translate:0 -4px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(min-width:700px){[data-izgled=setnja] body{background:linear-gradient(var(--gore) 106px,#050e19 106px)}}
 header{flex-wrap:wrap}#pregled{flex:1 0 100%;display:flex;align-items:center;gap:10px;background:#f2a31b;color:#2b1a00;border-radius:14px;padding:6px 6px 6px 14px;font-size:15px;font-weight:650;line-height:1.2}#pregled span{flex:1}#pregled button{min-height:44px;padding:6px 16px;border:0;border-radius:11px;background:#2b1a00;color:#fff}
+#tost{display:flex;align-items:center;width:max-content;text-align:left}#tost button{flex:none;pointer-events:auto;margin:0 -8px 0 12px;min-height:44px;padding:6px 16px;border:0;border-radius:16px;background:#fff;color:#0f2136;font-weight:700}
+#tost:not(.vidi) button{pointer-events:none}
+.satnica .sek.kasni .skl>button>small{white-space:normal}.satnica .sek.kasni .skl>button{padding:8px 0}
+.satnica .sek.kasni em{background:var(--reds);color:var(--red)}.satnica .sek.kasni>h2::before{background:var(--red);border-color:var(--red)}
+[data-izgled=setnja] #tost{border:1.5px solid var(--rub)}
