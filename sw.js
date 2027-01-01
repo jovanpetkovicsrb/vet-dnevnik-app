@@ -1,5 +1,5 @@
 // Aplikacija se otvara i bez interneta, i prima obaveštenja. Podaci se ovde ne čuvaju: pozivi serveru ne prolaze kroz keš.
-const K="vd2-13",F=["./","index.html","style.css","izgled.js","dodaci.js","app.js","dmsans.woff2","dmsans-ext.woff2","config.js"];
+const K="vd2-14",F=["./","index.html","style.css","izgled.js","dodaci.js","app.js","dmsans.woff2","dmsans-ext.woff2","config.js"];
 const SPORE=new Set();
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(K).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("vd2-")&&x!==K).map(x=>caches.delete(x)))).then(()=>clients.claim())));
