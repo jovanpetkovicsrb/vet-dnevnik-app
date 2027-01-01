@@ -44,8 +44,9 @@ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${G} 400 ${V}" width="
 <g transform="translate(276 133) scale(.205)" class="pas${sve?" veseo":""}"><path d="${PAS.telo}" fill="#0a1424"/><g class="glava"><path d="M240 118l100 32-16 22-96-14Z" fill="${sve?"#ffd36b":"#5fb0e6"}"/><path d="${PAS.glava}" fill="#0a1424"/></g></g></svg>`}
 /* Dva izgleda, isti podaci i ista pravila. */
 const IZGLEDI={sat:["Sat dana","Svetao, dan kao krug"],setnja:["Šetnja","Taman, pas i fenjeri"]};
-const izgledSad=()=>{let v;try{v=JSON.parse(localStorage.getItem("vd_izgled"))}catch{}return IZGLEDI[v]?v:"sat"};
-function bojeIzgleda(){const k=izgledSad(),r=document.documentElement;r.dataset.izgled=k;const n=new Date(),v=k==="setnja"?DOBA[doba(n.getHours()+n.getMinutes()/60)][0]:"";v?r.style.setProperty("--gore",v):r.style.removeProperty("--gore");document.querySelector("meta[name=theme-color]").content=v||"#2a6db0"}
+/* Veterinar ima svoj izgled, pa se za njega ne bira. */
+const izgledSad=()=>{if(document.documentElement.classList.contains("vet"))return"sat";let v;try{v=JSON.parse(localStorage.getItem("vd_izgled"))}catch{}return IZGLEDI[v]?v:"sat"};
+function bojeIzgleda(){const k=izgledSad(),r=document.documentElement;r.dataset.izgled=k;const n=new Date(),v=k==="setnja"?DOBA[doba(n.getHours()+n.getMinutes()/60)][0]:"";v?r.style.setProperty("--gore",v):r.style.removeProperty("--gore");document.querySelector("meta[name=theme-color]").content=v||(r.classList.contains("vet")?"#2468ab":"#2a6db0")}
 function staviIzgled(k){try{localStorage.setItem("vd_izgled",JSON.stringify(k))}catch{}bojeIzgleda()}
 bojeIzgleda();
 /* Dan kao sat od 24 časa: ponoć je dole, podne gore. Bez vremena je to znak na ulazu. */
