@@ -84,3 +84,5 @@ header{flex-wrap:wrap}#pregled{flex:1 0 100%;display:flex;align-items:center;gap
 .satnica .sek.kasni .skl>button>small{white-space:normal}.satnica .sek.kasni .skl>button{padding:8px 0}
 .satnica .sek.kasni em{background:var(--reds);color:var(--red)}.satnica .sek.kasni>h2::before{background:var(--red);border-color:var(--red)}
 [data-izgled=setnja] #tost{border:1.5px solid var(--rub)}
+.k.inf{border-color:var(--acc);background:var(--in)}.k.inf p{margin:4px 0}.k.inf strong{white-space:nowrap;font-weight:750}.k.inf strong.blizu{color:var(--red)}
+.dav>button.mala{padding:0;min-height:0;margin-top:0}
